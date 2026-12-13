@@ -1,0 +1,336 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top left, #5146c7, transparent 35%),
+        linear-gradient(135deg, #17152e, #29235c);
+    color: #222;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 470px;
+}
+
+.form-card,
+.success-card {
+    padding: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+.form-header {
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7067f0, #a95de5);
+    color: white;
+    font-size: 28px;
+    box-shadow: 0 8px 20px rgba(112, 103, 240, 0.35);
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 8px;
+    color: #202044;
+    font-size: 28px;
+}
+
+.form-header p,
+.success-card p {
+    margin-bottom: 0;
+    color: #6d6d80;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #35354d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 13px 14px;
+    border: 2px solid #e3e3ec;
+    border-radius: 10px;
+    outline: none;
+    background: #fafafe;
+    color: #27273e;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: #7067f0;
+    box-shadow: 0 0 0 4px rgba(112, 103, 240, 0.12);
+}
+
+input.invalid {
+    border-color: #e05263;
+}
+
+input.valid {
+    border-color: #37a879;
+}
+
+.error-message {
+    display: block;
+    min-height: 17px;
+    margin-top: 5px;
+    color: #d53f52;
+    font-size: 12px;
+}
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 2px 0 0;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+.terms input {
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    accent-color: #7067f0;
+}
+
+#termsError {
+    margin-left: 25px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7067f0, #a95de5);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+button:hover {
+    filter: brightness(1.08);
+    box-shadow: 0 8px 18px rgba(112, 103, 240, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.success-card {
+    text-align: center;
+}
+
+.success-card h2 {
+    margin-bottom: 10px;
+    color: #247b5b;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #d9f7e9;
+    color: #259666;
+    font-size: 40px;
+    font-weight: bold;
+    animation: popIn 0.5s ease;
+}
+
+.success-card button {
+    max-width: 250px;
+    margin-top: 24px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Loading screen */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(20, 18, 52, 0.96);
+    color: white;
+}
+
+.loading-screen h2 {
+    margin: 28px 0 8px;
+    font-size: 23px;
+    text-align: center;
+}
+
+.loading-screen p {
+    color: #c9c7e8;
+}
+
+.loader {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.planet {
+    position: absolute;
+    top: 27px;
+    left: 27px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffca6b, #fc6076);
+    box-shadow: 0 0 25px rgba(255, 202, 107, 0.7);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.orbit {
+    position: absolute;
+    inset: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.orbit-one {
+    transform: rotate(60deg);
+    animation: spin 1.8s linear infinite;
+}
+
+.orbit-two {
+    transform: rotate(-60deg) scaleY(0.55);
+    animation: spinReverse 2.3s linear infinite;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8ef6d0;
+    box-shadow: 0 0 12px #8ef6d0;
+}
+
+.loading-dots::after {
+    content: "";
+    animation: dots 1.4s steps(4, end) infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(420deg);
+    }
+}
+
+@keyframes spinReverse {
+    to {
+        transform: rotate(-420deg) scaleY(0.55);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes dots {
+    0% {
+        content: "";
+    }
+
+    25% {
+        content: ".";
+    }
+
+    50% {
+        content: "..";
+    }
+
+    75%,
+    100% {
+        content: "...";
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px;
+    }
+
+    .form-card,
+    .success-card {
+        padding: 26px 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
